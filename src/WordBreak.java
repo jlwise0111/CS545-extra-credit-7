@@ -1,0 +1,25 @@
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+/**
+ * Leetcode Medium: https://leetcode.com/problems/word-break
+ */
+public class WordBreak {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        Set<String> dict = new HashSet<>(wordDict);
+        boolean[] arr = new boolean[s.length() + 1];
+        arr[0] = true;
+
+        for (int i = 1; i <= s.length(); i++) {
+            for (int j = 0; j < i; j++) {
+                if (arr[j] && dict.contains(s.substring(j, i))) {
+                    arr[i] = true;
+                    break;
+                }
+            }
+        }
+
+        return arr[s.length()];
+    }
+}
